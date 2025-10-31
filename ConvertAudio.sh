@@ -41,8 +41,9 @@ fi
 
 # Convert audio files
 for file in "$source_dir"/*."$input_format"; do
-    Name=$(basename -s "$file")
-    ffmpeg -i "$file" "$dest_dir/$Name.$output_format"
+    Name=$(basename -s ".$input_format" "$file")
+    echo $Name
+    ffmpeg -hide_banner -loglevel error -i "$file" "$dest_dir/$Name.$output_format"
 done
 
 exit 0
